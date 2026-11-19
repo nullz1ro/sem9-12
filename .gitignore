@@ -1,0 +1,15 @@
+.DS_Store
+.vscode/
+build*/
+bin/
+lib/
+install*/
+stage/
+dist/
+*.o
+*.a
+*.so
+*.so.*
+*.dylib
+*.deb
+/sem-9/logger-seminar/binary/screamer
