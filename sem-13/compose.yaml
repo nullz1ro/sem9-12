@@ -1,0 +1,61 @@
+services:
+  app:
+    build: ./app
+    env_file: ./app.env
+    ports:
+      - "127.0.0.1:${HOST_PORT:-18080}:8080"
+    restart: on-failure
+    depends_on:
+      redis:
+        condition: service_healthy
+      screamer:
+        condition: service_healthy
+      screamer2:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+    networks:
+      - red
+      - red1
+
+  screamer:
+    build: ./screamer
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8081/health"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+    networks:
+      - red
+
+  screamer2:
+    build: ./screamer
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8081/health"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+    networks:
+      - red1
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -qx PONG"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+    networks:
+      - red
+
+volumes:
+  redis-data:
+networks:
+  red:
+  red1:

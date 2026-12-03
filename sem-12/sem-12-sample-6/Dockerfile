@@ -18,5 +18,4 @@ WORKDIR /app
 COPY --from=builder /app/bin/screamer /app/bin/screamer
 COPY --from=builder /app/lib/liblogger.so /app/lib/liblogger.so
 
-ENTRYPOINT ["sleep"]
-CMD ["10"]
+ENTRYPOINT ["/app/bin/screamer"]

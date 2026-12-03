@@ -14,4 +14,4 @@ RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
 
 FROM scratch
 COPY --from=builder /app/bin/screamer /screamer
-ENTRYPOINT ["sh"]
+ENTRYPOINT ["/screamer"]
